@@ -3,25 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexaAI</title>
+  <title>Nexa Shop</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="container">
-  <header>
-    <h1>NexaAI</h1>
-    <p>Your Smart AI Assistant</p>
-  </header>
+<header>
+  <h1>🛍️ Nexa Shop</h1>
+  <button onclick="showCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+</header>
 
-  <div id="chatBox" class="chat-box"></div>
+<section class="hero">
+  <h2>Welcome to Nexa Shop</h2>
+  <p>Shop your favorite products online.</p>
+</section>
 
-  <div class="input-area">
-    <input type="text" id="userInput" placeholder="Type your message...">
-    <button id="sendBtn">Send</button>
+<section class="products">
+  <h2>Our Products</h2>
+
+  <div class="product">
+    <h3>Smart Watch</h3>
+    <p>Price: Rs. 2,999</p>
+    <button onclick="addToCart('Smart Watch', 2999)">
+      Add to Cart
+    </button>
   </div>
+
+  <div class="product">
+    <h3>Wireless Earbuds</h3>
+    <p>Price: Rs. 1,999</p>
+    <button onclick="addToCart('Wireless Earbuds', 1999)">
+      Add to Cart
+    </button>
+  </div>
+
+  <div class="product">
+    <h3>Mobile Cover</h3>
+    <p>Price: Rs. 499</p>
+    <button onclick="addToCart('Mobile Cover', 499)">
+      Add to Cart
+    </button>
+  </div>
+
+</section>
+
+<div id="cart" class="cart">
+  <h2>Your Cart</h2>
+  <div id="cart-items"></div>
+  <h3>Total: Rs. <span id="total">0</span></h3>
+  <button onclick="checkout()">Checkout</button>
 </div>
 
 <script src="script.js"></script>
+
 </body>
 </html>
