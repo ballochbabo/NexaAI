@@ -3,59 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexa Shop</title>
-  <link rel="stylesheet" href="style.css">
+  <title>NexaAI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .chat-box {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    #messages {
+      min-height: 250px;
+      max-height: 450px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    .message {
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    .user {
+      background: #e5e7eb;
+      text-align: right;
+    }
+
+    .ai {
+      background: #111827;
+      color: white;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    #question {
+      flex: 1;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #111827;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <h1>🛍️ Nexa Shop</h1>
-  <button onclick="showCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
-</header>
+  <header>🤖 NexaAI</header>
 
-<section class="hero">
-  <h2>Welcome to Nexa Shop</h2>
-  <p>Shop your favorite products online.</p>
-</section>
+  <div class="container">
 
-<section class="products">
-  <h2>Our Products</h2>
+    <div class="welcome">
+      <h1>Welcome to NexaAI</h1>
+      <p>Ask anything and get an AI answer.</p>
+    </div>
 
-  <div class="product">
-    <h3>Smart Watch</h3>
-    <p>Price: Rs. 2,999</p>
-    <button onclick="addToCart('Smart Watch', 2999)">
-      Add to Cart
-    </button>
+    <div class="chat-box">
+
+      <div id="messages">
+        <div class="message ai">
+          👋 Hello! I am NexaAI. Ask me anything.
+        </div>
+      </div>
+
+      <div class="input-area">
+        <input
+          id="question"
+          type="text"
+          placeholder="Apna sawal likhein..."
+        >
+
+        <button onclick="sendMessage()" id="sendBtn">
+          Send
+        </button>
+      </div>
+
+    </div>
   </div>
 
-  <div class="product">
-    <h3>Wireless Earbuds</h3>
-    <p>Price: Rs. 1,999</p>
-    <button onclick="addToCart('Wireless Earbuds', 1999)">
-      Add to Cart
-    </button>
-  </div>
+  <script>
+    async function sendMessage() {
 
-  <div class="product">
-    <h3>Mobile Cover</h3>
-    <p>Price: Rs. 499</p>
-    <button onclick="addToCart('Mobile Cover', 499)">
-      Add to Cart
-    </button>
-  </div>
+      const input = document.getElementById("question");
+      const messages = document.getElementById("messages");
+      const button = document.getElementById("sendBtn");
 
-</section>
+      const question = input.value.trim();
 
-<div id="cart" class="cart">
-  <h2>Your Cart</h2>
-  <div id="cart-items"></div>
-  <h3>Total: Rs. <span id="total">0</span></h3>
-  <button onclick="checkout()">Checkout</button>
-</div>
+      if (!question) {
+        return;
+      }
 
-<script src="script.js"></script>
+      messages.innerHTML += `
+        <div class="message user">
+          ${question}
+        </div>
+      `;
+
+      input.value = "";
+      button.disabled = true;
+      button.innerText = "Thinking...";
+
+      const loading = document.createElement("div");
+      loading.className = "message ai";
+      loading.innerText = "NexaAI is thinking...";
+      messages.appendChild(loading);
+
+      try {
+
+        const response = await fetch(
+          "https://YOUR-RENDER-BACKEND.onrender.com/chat",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              message: question
+            })
+          }
+        );
+
+        const data = await response.json();
+
+        loading.innerText =
+          data.reply || "Sorry, mujhe jawab nahi mila.";
+
+      } catch (error) {
+
+        loading.innerText =
+          "❌ Backend connect nahi ho raha.";
+
+      }
+
+      button.disabled = false;
+      button.innerText = "Send";
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    document
+      .getElementById("question")
+      .addEventListener("keypress", function(event) {
+
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+
+      });
+  </script>
 
 </body>
 </html>
